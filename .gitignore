@@ -1,0 +1,8 @@
+/target/
+/bin/
+.metadata/
+.idea/
+*.iml
+
+/examples/rcp/target/
+/examples/rcp/bin/

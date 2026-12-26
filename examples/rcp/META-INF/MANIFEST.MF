@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Plotify RCP Consumer
+Bundle-SymbolicName: dev.plotify.example
+Bundle-Version: 1.0.1
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Import-Package: jakarta.annotation
+Require-Bundle: org.eclipse.swt,
+ dev.plotify.swt;bundle-version="[1.0.1,2.0.0)"
+

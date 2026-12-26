@@ -1,0 +1,12 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Plotify SWT
+Bundle-SymbolicName: dev.plotify.swt
+Bundle-Version: 1.0.1
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Automatic-Module-Name: dev.plotify.swt
+Import-Package: com.sun.jna;version="[5.12,6)";resolution:=optional
+Require-Bundle: org.eclipse.swt;bundle-version="[3.120.0,4.0.0)"
+Export-Package: dev.plotify;version="1.0.1",
+ dev.plotify.swt;version="1.0.1"
+

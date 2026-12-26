@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="plotify-kit" default="kit" basedir="..">
+  <!-- Staged separately so a rebuild cannot include the previous ZIP or unrelated files. -->
+  <target name="kit">
+    <property name="name" value="plotify-swt-${version}"/>
+    <property name="path" value="repository/dev/plotify/plotify-swt/${version}"/>
+    <property name="staging" location="${output}/kit/${path}"/>
+    <mkdir dir="${staging}"/>
+    <copy file="pom.xml" tofile="${staging}/${name}.pom" overwrite="true"/>
+    <copy todir="${staging}" overwrite="true">
+      <fileset dir="${output}" includes="${name}.jar,${name}-sources.jar,${name}-javadoc.jar"/>
+    </copy>
+    <fileset id="artifacts" dir="${staging}" includes="${name}.pom,${name}.jar,${name}-sources.jar,${name}-javadoc.jar"/>
+    <!-- Maven file repositories use SHA-1 sidecars. Supply SHA-256 for distribution too. -->
+    <checksum algorithm="SHA-1" fileext=".sha1" forceOverwrite="true">
+      <fileset refid="artifacts"/>
+    </checksum>
+    <checksum algorithm="SHA-256" fileext=".sha256" forceOverwrite="true">
+      <fileset refid="artifacts"/>
+    </checksum>
+    <zip destfile="${output}/${name}-kit.zip" modificationtime="${timestamp}" encoding="UTF-8">
+      <zipfileset dir="${staging}" prefix="${name}/${path}" includes="${name}*"/>
+      <zipfileset file="${staging}/${name}.jar" fullpath="${name}/eclipse/plugins/dev.plotify.swt_${version}.jar"/>
+      <zipfileset file="${staging}/${name}-sources.jar" fullpath="${name}/eclipse/plugins/dev.plotify.swt.source_${version}.jar"/>
+      <zipfileset dir="." prefix="${name}" filemode="755" includes="mvnw"/>
+      <zipfileset dir="." prefix="${name}"
+          includes=".mvn/wrapper/maven-wrapper.properties,mvnw.cmd,pom.xml,build/kit.xml,
+                    .classpath,.project,.settings/*.prefs,build.properties,META-INF/MANIFEST.MF,
+                    README.md,AGENTS.md,docs/*.md,docs/*.png,src/**/*.java,
+                    examples/rcp/pom.xml,examples/rcp/build.properties,examples/rcp/EquinoxSmoke.java,
+                    examples/rcp/META-INF/MANIFEST.MF,examples/rcp/src/**/*.java"/>
+    </zip>
+    <checksum file="${output}/${name}-kit.zip" algorithm="SHA-256" format="MD5SUM"
+              fileext=".sha256" forceOverwrite="true"/>
+  </target>
+</project>
