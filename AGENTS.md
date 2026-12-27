@@ -15,6 +15,14 @@ For a product migration, use the [Qwen handoff](docs/qwen-migration.md), [invent
 - `examples/rcp` is an independent Tycho consumer that resolves Plotify through Maven. It provides concrete import and lifecycle examples.
 - [Distribution and release checks](docs/distribution.md) cover the portable Maven repository, PDE target and standalone Equinox test. The Java 17 wrapper pins Maven 3.9.9 for Tycho 4.
 
+## Maven Central
+
+- The verified namespace for `kxine.de` is `de.kxine`. Central validated `de.kxine:plotify-swt:1.0.1`. Use the root `pom.xml` for the current version. Keep the Java packages `dev.plotify` and `dev.plotify.swt` and the OSGi bundle name `dev.plotify.swt` unchanged. See [RCP integration](README.md#use-it-in-an-rcp-product).
+- Validation and publication are separate steps. Before telling consumers a version is public, verify that it resolves from Central with a fresh Maven cache. For local development, run `./mvnw clean install` on JDK 17. Use a new version for changes to a published release.
+- To prepare a release, run the [release checks](docs/distribution.md#release-verification), set `FINGERPRINT` to the full signing key fingerprint and run `./mvnw -Pcentral-bundle -Dgpg.keyname="$FINGERPRINT" clean deploy` in online mode. This profile signs and bundles locally with upload disabled. Keep private keys, backups, passphrases and tokens outside the repository.
+- For [manual upload](docs/distribution.md#maven-central), select `target/central-publishing/central-bundle.zip`. The separate `-kit.zip` is for offline distribution. A later `clean` deletes both ZIPs.
+- If Central cannot find the signing key, check the public fingerprint on both `keyserver.ubuntu.com` and `keys.openpgp.org`. For 1.0.1, validation succeeded after the same public key was available on both. [Verify the signatures](docs/distribution.md#verify-the-release-signature) on the POM and all three JARs before retrying the same ZIP in a new deployment.
+
 ## Engineering checks
 
 1. Keep SWT ownership on the workbench display thread. The grid’s clock, reader and filter callbacks run on its worker. Release resources when the parent is disposed. Suppress stale completions.
