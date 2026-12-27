@@ -25,6 +25,15 @@ class BundleIT {
              var docs = new JarFile(OUTPUT.resolve(NAME + "-javadoc.jar").toFile())) {
             var headers = jar.getManifest().getMainAttributes();
             assertEquals("dev.plotify.swt", headers.getValue("Bundle-SymbolicName"));
+            byte[] license = Files.readAllBytes(Path.of("LICENSE"));
+            for (var artifact : List.of(jar, sources)) {
+                assertNotNull(artifact.getEntry("META-INF/maven/de.kxine/plotify-swt/pom.properties"));
+                var entry = artifact.getEntry("META-INF/LICENSE");
+                assertNotNull(entry, artifact.getName());
+                try (var input = artifact.getInputStream(entry)) {
+                    assertArrayEquals(license, input.readAllBytes(), artifact.getName());
+                }
+            }
             assertEquals(VERSION, headers.getValue("Bundle-Version"));
             assertEquals("JavaSE-17", headers.getValue("Bundle-RequiredExecutionEnvironment"));
             assertEquals("dev.plotify;version=\"" + VERSION + "\",dev.plotify.swt;version=\"" + VERSION + "\"",
@@ -58,7 +67,8 @@ class BundleIT {
 
     @Test void kitContainsTheSameBinariesForMavenAndPdeWithValidChecksums() throws Exception {
         try (var kit = new ZipFile(OUTPUT.resolve(NAME + "-kit.zip").toFile())) {
-            String repo = "repository/dev/plotify/plotify-swt/" + VERSION + "/" + NAME;
+            String repo = "repository/de/kxine/plotify-swt/" + VERSION + "/" + NAME;
+            assertArrayEquals(Files.readAllBytes(Path.of("LICENSE")), read(kit, "LICENSE"));
             for (String suffix : List.of(".pom", ".jar", "-sources.jar", "-javadoc.jar")) {
                 Path expected = suffix.equals(".pom") ? Path.of("pom.xml") : OUTPUT.resolve(NAME + suffix);
                 byte[] artifact = read(kit, repo + suffix);

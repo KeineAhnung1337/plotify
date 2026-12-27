@@ -3,7 +3,7 @@
   <!-- Staged separately so a rebuild cannot include the previous ZIP or unrelated files. -->
   <target name="kit">
     <property name="name" value="plotify-swt-${version}"/>
-    <property name="path" value="repository/dev/plotify/plotify-swt/${version}"/>
+    <property name="path" value="repository/de/kxine/plotify-swt/${version}"/>
     <property name="staging" location="${output}/kit/${path}"/>
     <mkdir dir="${staging}"/>
     <copy file="pom.xml" tofile="${staging}/${name}.pom" overwrite="true"/>
@@ -26,7 +26,7 @@
       <zipfileset dir="." prefix="${name}"
           includes=".mvn/wrapper/maven-wrapper.properties,mvnw.cmd,pom.xml,build/kit.xml,
                     .classpath,.project,.settings/*.prefs,build.properties,META-INF/MANIFEST.MF,
-                    README.md,AGENTS.md,docs/*.md,docs/*.png,src/**/*.java,
+                    LICENSE,README.md,AGENTS.md,docs/*.md,docs/*.png,src/**/*.java,
                     examples/rcp/pom.xml,examples/rcp/build.properties,examples/rcp/EquinoxSmoke.java,
                     examples/rcp/META-INF/MANIFEST.MF,examples/rcp/src/**/*.java"/>
     </zip>

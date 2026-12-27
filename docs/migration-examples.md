@@ -235,7 +235,7 @@ public class MigrationCheck {
 From the extracted kit root, set `CHECK` to the saved file's path and run the following.
 
 ```sh
-jar=repository/dev/plotify/plotify-swt/1.0.1/plotify-swt-1.0.1.jar
+jar=repository/de/kxine/plotify-swt/1.0.1/plotify-swt-1.0.1.jar
 java -cp "$jar" "${CHECK:?Set CHECK to the path of MigrationCheck.java}"
 ```
 

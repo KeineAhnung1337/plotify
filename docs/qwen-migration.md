@@ -18,7 +18,7 @@ Plotify reference directory = <PLOTIFY_ROOT>
    the original build result and expected behavior. On resume, check the
    current files against the status and continue at the first unfinished row.
 
-3. Wire dev.plotify:plotify-swt:1.0.1 through Maven, Tycho, OSGi and product
+3. Wire de.kxine:plotify-swt:1.0.1 through Maven, Tycho, OSGi and product
    assembly. Keep JFreeChart available while any caller still needs it.
    Work through one end-to-end use case at a time. Trace the real data source
    through the chart to listeners, selections and exports. Preserve part IDs,

@@ -6,7 +6,7 @@ A Java 17 OSGi bundle for Eclipse RCP. Use `TimeSeriesGrid` for independent mess
 
 ## Use it in an RCP product
 
-**Java 17 · Maven `dev.plotify:plotify-swt:1.0.1` · OSGi `dev.plotify.swt`**
+**Java 17 · Maven `de.kxine:plotify-swt:1.0.1` · OSGi `dev.plotify.swt`**
 
 1. Install once using the command for your copy of Plotify. Set `JAVA_HOME` to a JDK 17. On Windows, use `.\mvnw.cmd` in place of `./mvnw`.
 2. Add the dependency below to the POM that supplies the consuming plug-in’s target platform.
@@ -16,13 +16,13 @@ A Java 17 OSGi bundle for Eclipse RCP. Use `TimeSeriesGrid` for independent mess
 | --- | --- |
 | Source checkout | `./mvnw clean install` |
 | Extracted `plotify-swt-1.0.1-kit.zip` | `./mvnw install:install-file` installs the prebuilt JAR, POM, sources and Javadoc |
-| Team Maven repository already hosting this release | Use the dependency directly |
+| Maven Central or a team repository hosting this version | Use the dependency directly |
 
-This release is distributed locally. See [the distribution guide](docs/distribution.md) for Eclipse PDE, CI, checksums and private repositories.
+Until the version is available in your repository, use the checkout or kit. If you used an earlier local build under `dev.plotify`, change only the Maven group to `de.kxine`. Keep your Java imports and OSGi bundle names. See [the distribution guide](docs/distribution.md) for Eclipse PDE, CI, checksums and [Maven Central releases](docs/distribution.md#maven-central).
 
 ```xml
 <dependency>
-  <groupId>dev.plotify</groupId>
+  <groupId>de.kxine</groupId>
   <artifactId>plotify-swt</artifactId>
   <version>1.0.1</version>
 </dependency>
@@ -215,3 +215,7 @@ mvn -Pbenchmark -Dplotify.noise=true test-compile exec:exec
 ```
 
 The first test command works without a graphical session. The native test needs a display and writes the widget preview and PNG exports under `target/`. The benchmark can skip SWT with `-Dplotify.headless=true`.
+
+## License
+
+Plotify is available under the [Apache License 2.0](LICENSE). You can use it for free in both open-source and commercial applications. If you redistribute Plotify, include the license and retain the applicable notices.

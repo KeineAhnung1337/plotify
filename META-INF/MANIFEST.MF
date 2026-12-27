@@ -1,6 +1,7 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Plotify SWT
+Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
 Bundle-SymbolicName: dev.plotify.swt
 Bundle-Version: 1.0.1
 Bundle-RequiredExecutionEnvironment: JavaSE-17

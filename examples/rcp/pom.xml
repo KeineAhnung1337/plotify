@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>dev.plotify</groupId>
+  <groupId>de.kxine</groupId>
   <artifactId>dev.plotify.example</artifactId>
   <version>1.0.1</version>
   <packaging>eclipse-plugin</packaging>
@@ -11,7 +11,7 @@
   </properties>
   <dependencies>
     <dependency>
-      <groupId>dev.plotify</groupId>
+      <groupId>de.kxine</groupId>
       <artifactId>plotify-swt</artifactId>
       <version>1.0.1</version>
     </dependency>
@@ -53,7 +53,7 @@
   <profiles>
     <profile>
       <id>portable-kit</id>
-      <activation><file><exists>../../repository/dev/plotify/plotify-swt</exists></file></activation>
+      <activation><file><exists>../../repository/de/kxine/plotify-swt</exists></file></activation>
       <repositories>
         <repository>
           <id>plotify-kit</id>

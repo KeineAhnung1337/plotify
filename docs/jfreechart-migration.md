@@ -81,14 +81,14 @@ If a requirement lacks a direct equivalent, look for a tested implementation in 
 
 ## 3. Wire Maven, OSGi and PDE
 
-Resolve Plotify once. If the team's Maven repository already provides it, use that repository. Otherwise run **one** installation command at the **Plotify root** with JDK 17 and the same Maven local repository as the application. The [distribution guide](distribution.md) explains the kit, PDE directory and CI options.
+Resolve Plotify once. If Maven Central or the team's repository provides the version you need, use the dependency directly. Otherwise run **one** installation command at the **Plotify root** with JDK 17 and the same Maven local repository as the application. The [distribution guide](distribution.md) explains the kit, PDE directory and CI options.
 
 | Available input | Run in the Plotify root |
 | --- | --- |
 | Extracted kit | `./mvnw install:install-file` |
 | Writable source checkout | `./mvnw clean install` |
 
-- Add `dev.plotify:plotify-swt:1.0.1` to the consuming build and expose Maven bundles to the Tycho target using `pomDependencies` set to `consider`. See the [POM snippets](../README.md#use-it-in-an-rcp-product) and [compiled consumer POM](../examples/rcp/pom.xml). Supply the artifact to CI through the same build or the team's repository.
+- Add `de.kxine:plotify-swt:1.0.1` to the consuming build and expose Maven bundles to the Tycho target using `pomDependencies` set to `consider`. See the [POM snippets](../README.md#use-it-in-an-rcp-product) and [compiled consumer POM](../examples/rcp/pom.xml). Supply the artifact to CI through the same build or the team's repository.
 - Append `dev.plotify.swt;bundle-version="[1.0.1,2.0.0)"` to `Require-Bundle` in the view bundle, or import both exported packages. Keep the existing SWT requirement. Compare [the example manifest](../examples/rcp/META-INF/MANIFEST.MF).
 - Include the bundle in the PDE target and the shipping feature or product. Keep the target's SWT host and native fragment aligned. Avoid packaging a second SWT copy. The optional [OpenGL path](usage.md#optional-opengl) needs the JNA bundle.
 - Keep the workbench contribution ID, part state, commands, preferences and injection conventions. For a new e4 part modeled on [ReplayPart](../examples/rcp/src/example/ReplayPart.java), the example contribution URI is `bundleclass://dev.plotify.example/example.ReplayPart`. Use the product's actual bundle and class when porting. The example uses Jakarta annotations. For a classic view, use [PowerChart](../examples/rcp/src/example/PowerChart.java) from `createPartControl` and forward `setFocus` to the control.
@@ -125,7 +125,7 @@ Start with a small representative XY view. Complete the following cycle for each
 | Bundle resolves in the IDE only | Inspect the Maven dependency, effective Tycho target, manifest and actual product feature together. See [troubleshooting](distribution.md#troubleshooting). |
 
 ```sh
-jar=repository/dev/plotify/plotify-swt/1.0.1/plotify-swt-1.0.1.jar
+jar=repository/de/kxine/plotify-swt/1.0.1/plotify-swt-1.0.1.jar
 javap -classpath "$jar" -public dev.plotify.XYSeries dev.plotify.ChartFactory \
   dev.plotify.ChartFilter dev.plotify.SeriesView dev.plotify.LiveBuffer \
   dev.plotify.ReplayClock dev.plotify.swt.ChartCanvas dev.plotify.swt.TimeSeriesGrid

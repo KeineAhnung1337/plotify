@@ -1,6 +1,6 @@
 # Installing and distributing Plotify SWT
 
-The runtime is one Java 17 OSGi bundle. Its Maven coordinates are `dev.plotify:plotify-swt:1.0.1` and its bundle symbolic name is `dev.plotify.swt`. This build has no public repository configured for publication. Choose one delivery method below, then follow [the three RCP integration steps](../README.md#use-it-in-an-rcp-product).
+The runtime is one Java 17 OSGi bundle. Its Maven coordinates are `de.kxine:plotify-swt:1.0.1` and its bundle symbolic name is `dev.plotify.swt`. Once a version reaches Maven Central, use the [dependency and RCP integration steps](../README.md#use-it-in-an-rcp-product) directly. For local builds, install from source or use the portable kit.
 
 ## Portable kit
 
@@ -19,7 +19,7 @@ The last command installs the exact binary, POM, sources and Javadoc into the Ma
 
 | Kit path | Purpose |
 | --- | --- |
-| `repository/dev/plotify/plotify-swt/1.0.1/` | Maven repository layout with the four artifacts and checksum sidecars |
+| `repository/de/kxine/plotify-swt/1.0.1/` | Maven repository layout with the four artifacts and checksum sidecars |
 | `eclipse/plugins/` | Identical runtime JAR and Eclipse source bundle with PDE file names |
 | `examples/rcp/` | Independent Tycho project with a single chart, an e4 replay part and a live receiver adapter |
 | `docs/qwen-migration.md` | [Paste-ready prompt](qwen-migration.md) for an agent working in the consuming application |
@@ -40,12 +40,40 @@ To test the kit without installing Plotify, run `./mvnw -f examples/rcp/pom.xml 
 
 4. Validate the product launch configuration and inspect the exported product. Include one Plotify runtime version and leave the source bundle out of the shipped application. Test a launch outside the development workspace to catch missing plug-ins. PDE target changes affect Eclipse. The Maven dependency and Tycho target configuration must also be present in the CI build.
 
+## Maven Central
+
+Maintainers can build a signed ZIP for the [Central Portal upload form](https://central.sonatype.org/publish/publish-portal-upload/). Use the source checkout on JDK 17. The `central-bundle` profile sets [`skipUpload`](https://central.sonatype.org/publish/publish-portal-maven/#skipupload) and disables automatic publication. The command below builds and installs locally. It needs no Portal token.
+
+1. Check that the Portal account has a verified `de.kxine` namespace. Align the release versions and run the [release checks](#release-verification).
+2. Select a signing key with `gpg --list-secret-keys --keyid-format long`. Follow [Sonatype's GPG instructions](https://central.sonatype.org/publish/requirements/gpg/) to make its **public key** available to Central. Keep your private key and passphrase out of the checkout and your command history.
+3. Replace the placeholder with the full signing key fingerprint. Enter the passphrase in the GnuPG prompt.
+
+```sh
+FINGERPRINT='YOUR_FULL_SIGNING_KEY_FINGERPRINT'
+./mvnw -Pcentral-bundle -Dgpg.keyname="$FINGERPRINT" clean deploy
+unzip -l target/central-publishing/central-bundle.zip
+```
+
+4. Check for the POM, runtime JAR, sources JAR and Javadoc JAR under `de/kxine/plotify-swt/1.0.1/`, each with a detached `.asc` signature and checksums. If the ZIP is missing after a successful build, check Maven's offline setting. With `-o`, Maven skips the Central goal even when upload is disabled. The separate `-kit.zip` is for offline distribution. A later `clean` removes both ZIPs.
+5. In [Central Portal](https://central.sonatype.com/publishing/deployments), select **`target/central-publishing/central-bundle.zip`** for manual upload. Wait for validation and review the coordinates and files before choosing **Publish**. A published version is immutable. Verify resolution in a fresh Maven repository so your local install cannot mask a missing upload.
+
+### Verify the release signature
+
+The signing key for `de.kxine:plotify-swt:1.0.1` has fingerprint `F113CA979FBD42F80CB0AE04EC39F3BC5EF00C51`. Download the JAR and its matching `.asc` file into the same directory, then run these commands. Check the full fingerprint in the verification output.
+
+```sh
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys F113CA979FBD42F80CB0AE04EC39F3BC5EF00C51
+gpg --verify plotify-swt-1.0.1.jar.asc plotify-swt-1.0.1.jar
+```
+
+If Central reports that it cannot find the public key, check the signing fingerprint on both [Ubuntu](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xF113CA979FBD42F80CB0AE04EC39F3BC5EF00C51) and [keys.openpgp.org](https://keys.openpgp.org/vks/v1/by-fingerprint/F113CA979FBD42F80CB0AE04EC39F3BC5EF00C51). Once the public key is available and all four signatures verify, [start a new deployment](https://central.sonatype.org/publish/publish-portal-guide/#component-validation) with the same ZIP. Keep the failed deployment if you need Sonatype support.
+
 ## Team Maven repository
 
 For a shared build, publish once to the team's approved Maven repository and let consumers use their normal Maven settings. Keep credentials in the CI secret store or Maven settings. Use a matching server ID and set `RELEASE_REPOSITORY_URL` to the writable releases repository. The following optional example uploads the **verified kit binaries** from its extracted root.
 
 ```sh
-base=repository/dev/plotify/plotify-swt/1.0.1/plotify-swt-1.0.1
+base=repository/de/kxine/plotify-swt/1.0.1/plotify-swt-1.0.1
 ./mvnw org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy-file \
   -DrepositoryId=internal-releases -Durl="$RELEASE_REPOSITORY_URL" \
   -Dfile="$base.jar" -DpomFile="$base.pom" \
